@@ -2,7 +2,7 @@
 
 This repository is a frozen test corpus plus a runner. The useful
 contributions are reports, documentation fixes, and runner *documentation*.
-The cases themselves are not open for drive-by edits.
+The cases themselves are not open for casual edits.
 
 ## Do not change the cases
 
