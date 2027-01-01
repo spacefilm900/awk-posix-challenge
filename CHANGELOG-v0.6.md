@@ -10,7 +10,7 @@ The current suite is documented in the [README](README.md).
   standard error was changed.
 - AWK-441 to AWK-515 were added from 75 proposals made during interpreter
   work, after independent review and, where needed, a more cautious
-  classification.
+  choice of kind.
 - AWK-516 to AWK-528 were added: 13 scenarios written for the challenge,
   including one isolated-environment case (AWK-528).
 - The runner gained `no_program_file`, so AWK-471 can test `-f -`. By

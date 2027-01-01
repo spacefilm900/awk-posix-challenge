@@ -1,6 +1,6 @@
 # v0.5 change log
 
-v0.5 grew the corpus from 390 cases to 440. This note records what
+v0.5 grew the tests from 390 cases to 440. This note records what
 changed. It is not a guide to running the current suite; see the
 [README](README.md).
 
@@ -20,7 +20,7 @@ changed. It is not a guide to running the current suite; see the
   the same.
 - `SHA256SUMS.txt` then covered `tools/runner.py`, `README.md`, and
   `CHANGELOG-v0.5.md` as well as the cases.
-- The runner does not rewrite expected outputs. New classifications were
+- The runner does not rewrite expected outputs. New kinds were
   provisional pending a later clause-by-clause audit.
 - The v0.4 tag and its archived results stay as they were.
 
