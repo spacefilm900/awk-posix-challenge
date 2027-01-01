@@ -44,8 +44,11 @@ python3 tools/runner.py --cmd /path/to/your/awk --label my-awk --output results/
 ```
 
 The runner never writes inside `cases/`. Each case runs in a fresh
-temporary directory. For every case it prints one line, `PASS` or `FAIL`,
-then a one-line summary.
+temporary directory. An executed case prints one line, `PASS` or `FAIL`.
+If a case needs an external utility that is not on `PATH` (11 cases need
+`sh`), the runner records `SKIP` and prints no line for that case. The
+one-line summary then reports how many cases passed, failed, and skipped.
+A skip does not change the exit status.
 
 To see every option:
 
@@ -84,8 +87,9 @@ to the JSON report. To make those failures affect the exit status too:
 python3 tools/runner.py --cmd mawk --gate-classifications portable observational nonportable
 ```
 
-A JSON report from `--output` includes, for each case, the kind, the
-pass/fail status, and (on failure) the actual and expected output.
+A JSON report from `--output` includes, for each case, the kind and the
+status (`PASS`, `FAIL`, or `SKIP`). On failure it also includes the
+actual and expected output. On skip it includes the reason.
 
 To print the three counts from one or more reports:
 

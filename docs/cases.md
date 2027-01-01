@@ -71,7 +71,7 @@ Other fields you will meet:
 | `env` | Environment variables set for that case |
 | `env_clear` | If true, the runner starts from a nearly empty environment. Only AWK-528 uses this. |
 | `no_program_file` | If true, the runner does not add `-f program.awk`. AWK-471 uses this so that `-f -` can read the program from standard input. |
-| `requires` | External utilities the case needs. If one is missing, the runner records `SKIP`. |
+| `requires` | External utilities the case needs. If one is missing, the runner records `SKIP`, prints no `PASS`/`FAIL` line, and does not change the exit status. Eleven cases require `sh`. |
 | `stdout_check` / `stderr_check` | `exact` (default), `empty`, `nonempty`, or `ignore` |
 | `expected_exit` | A number, or the string `nonzero` |
 | `expected_files` | Output files the case expects in the working directory |
@@ -111,8 +111,9 @@ the freeze, and some of its wording is terse.
 
 ## What the runner compares
 
-For each case the runner checks standard output, standard error, exit
-status, timeout, expected files, and names that must stay absent. A case
-passes only if every check succeeds.
+For each executed case the runner checks standard output, standard error,
+exit status, timeout, expected files, and names that must stay absent. A
+case passes only if every check succeeds. A case whose required utility
+is missing is skipped rather than executed.
 
 The runner never updates `expected.stdout` or any other case file.
