@@ -1,6 +1,6 @@
 # How cases are written and classified
 
-This note is for someone reading or running the suite. It describes the
+This note is for someone reading or running the tests. It describes the
 files as they are. It is not an invitation to edit them.
 
 **Do not modify any case files.**
@@ -13,9 +13,9 @@ Every case lives in `cases/AWK-NNN/`. A typical directory contains:
 |---|---|
 | `program.awk` | The AWK program under test |
 | `stdin.txt` | Bytes fed to the interpreter on standard input. Some cases set `"stdin": null` and send no input. |
-| `expected.stdout` | The exact standard output the case expects, unless `case.json` says otherwise |
-| `expected.stderr` | The exact standard error the case expects, unless `case.json` says otherwise |
-| `case.json` | Identifier, classification, and any extra run settings |
+| `expected.stdout` | The exact standard output the case expects, unless `case.json` says otherwise. Standard output is the text a program writes as its normal result. |
+| `expected.stderr` | The exact standard error the case expects, unless `case.json` says otherwise. Standard error is the text a program writes for errors and diagnostics. |
+| `case.json` | Identifier, kind, and any extra run settings |
 
 Some cases also include extra input files (`fixtures`) that the runner
 copies into the temporary working directory, or extra expected output
@@ -30,9 +30,10 @@ splitting. The program is:
 
 The expected output is `3 [red] [blue]` and a newline.
 
-## Classification
+## Kinds of case
 
-Every `case.json` has a `classification` field. v0.6 has:
+Every `case.json` has a `classification` field. That field stores the
+kind of the case. v0.6 has:
 
 - 475 `portable`
 - 52 `observational`
@@ -50,9 +51,11 @@ information. It is not, by itself, a POSIX defect, and it must not
 automatically trigger a change to an interpreter.
 
 **Nonportable** means POSIX leaves the behaviour unspecified or
-implementation-defined. AWK-105 sets `FS` to the empty string. POSIX says
-that behaviour is unspecified. The recorded expectation is one observed
-behaviour (split into characters), not a requirement.
+implementation-defined. AWK-105 sets `FS` to the empty string. `FS` is
+the field separator: the character or pattern awk uses to split a record
+into fields. POSIX says that an empty `FS` is unspecified. The recorded
+expectation is one observed behaviour (split into characters), not a
+requirement.
 
 Always report the three kinds separately.
 
@@ -85,23 +88,23 @@ The runner's command line is documented in the [README](../README.md).
 
 ## Cases that often surprise readers
 
-These classifications are easy to misread. The expected outputs have not
-been changed to force a particular interpreter to pass.
+These kinds are easy to misread. The expected outputs have not been
+changed to force a particular interpreter to pass.
+
+Paragraph mode means `RS` is set to the empty string. `RS` is the record
+separator. In paragraph mode, awk treats a blank line as the end of a
+record.
 
 - **AWK-415 and AWK-417** are `portable`, marked provisional. They test
-  paragraph mode (`RS` empty) with a non-space field separator. mawk
+  paragraph mode with a non-space field separator (`FS`). mawk
   disagrees with the expected output. gawk and One True Awk agreed in the
   frozen v0.6 runs.
 - **AWK-416** is `observational`. Same paragraph-mode area, with a regular
   expression as `FS`. POSIX wording and historical awk practice conflict.
 - **AWK-419** is `observational`. It tests a whitespace-only line in
   paragraph mode.
-- **AWK-475 and AWK-476** are `observational`. They concern comparing an
-  empty or missing field with zero. Austin Group interpretation 1198 (a
-  published POSIX committee answer) says there is no conformance
-  distinction for that string-value question.
-- **AWK-470 and AWK-482** are `observational`. POSIX does not give one
-  unambiguous expected output for those readings.
+- **AWK-475 and AWK-476** are `observational`. They compare an empty or missing field with zero. POSIX doesn't clearly require one result here.
+- **AWK-470** checks a file named `-` used by `getline`. **AWK-482** checks `substr` when the starting position is 0. Both are `observational`, because POSIX does not settle what the output should be.
 - **AWK-483 and AWK-489** are `observational` UTF-8 tests. See the locale
   section of the README.
 
