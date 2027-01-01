@@ -1,8 +1,6 @@
 # Contributing
 
-This repository is a frozen test corpus plus a runner. The useful
-contributions are reports, documentation fixes, and runner *documentation*.
-The cases themselves are not open for casual edits.
+This repository contains a fixed set of tests and the program that runs them. You can help by reporting problems or making the documentation clearer.
 
 ## Do not change the cases
 
@@ -33,7 +31,7 @@ run. Keep the statement of who wrote the tests: the cases were written by
 ChatGPT (OpenAI) at Keith Haviland's direction.
 
 The human experiment note at the top of the README, and any warning not
-to modify case files, should stay as they are.
+to modify case files, should stay as they are. If a person edits the README itself, tell the maintainer so they can decide whether to update that note.
 
 ## Licence
 
