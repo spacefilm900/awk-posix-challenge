@@ -89,7 +89,12 @@ python3 tools/runner.py --cmd mawk --gate-classifications portable observational
 
 A JSON report from `--output` includes, for each case, the kind and the
 status (`PASS`, `FAIL`, or `SKIP`). On failure it also includes the
-actual and expected output. On skip it includes the reason.
+actual standard output, the actual standard error, and the expected
+standard output, each cut to the first 1,000 characters. It does not
+include the expected standard error. The `checks` field still shows
+which comparison failed. For the full expected files, look in the case
+directory, for example `cases/AWK-415/expected.stdout`. On skip the
+report includes the reason.
 
 To print the three counts from one or more reports:
 
