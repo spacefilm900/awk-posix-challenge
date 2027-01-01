@@ -100,7 +100,7 @@ optionally `--markdown`.
 ### Results depend on the awk version
 
 The same command can give different counts on different versions of the
-same interpreter. Two checks from this documentation review:
+same interpreter. Two example runs:
 
 - Ubuntu's `mawk` 1.3.4 (20240123) scored 519/528, with portable failures
   on AWK-415 and AWK-417. That matches the frozen v0.6 mawk record.
@@ -191,12 +191,13 @@ sha256sum -c SHA256SUMS.txt
 # On macOS: shasum -a 256 -c SHA256SUMS.txt
 ```
 
-This documentation change does not regenerate `SHA256SUMS.txt`, because
-that file is not documentation. After these edits, `sha256sum -c` on this
-branch will report mismatches for the edited files. To verify the frozen
+`SHA256SUMS.txt` is regenerated only when a release step updates it. After
+later documentation edits, `sha256sum -c` reports mismatches for the
+edited files until the checksums are regenerated. To verify the frozen
 v0.6 files, check out tag `v0.6` and run the command there.
 
-Case files on the default branch are unchanged from tag `v0.6`.
+The files under `cases/` on the default branch are unchanged from tag
+`v0.6`.
 
 ## History of the corpus
 
